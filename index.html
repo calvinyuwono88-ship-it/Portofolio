@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Calvin Azarya</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ========================================
+        BAGIAN 1: VARIABEL & RESET DASAR
+        ========================================
+        */
+        :root {
+            --bg-color: #121212; /* Latar belakang utama (hitam) */
+            --primary-card-color: #1e1e1e; /* Warna untuk card/panel */
+            --primary-text-color: #e0e0e0; /* Warna teks utama (putih keabuan) */
+            --accent-color: #00aaff; /* Warna aksen (biru muda) */
+            --shadow-color: rgba(0, 170, 255, 0.5); /* Warna bayangan biru muda */
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--primary-text-color);
+            line-height: 1.6;
+        }
+
+        /* Mencegah scroll saat preloader aktif */
+        body.loading {
+            overflow: hidden;
+        }
+
+        /* ========================================
+        BAGIAN 2: STYLING NAVIGASI & HEADER
+        ========================================
+        */
+        header {
+            background-color: rgba(30, 30, 30, 0.85); /* Sedikit transparan */
+            backdrop-filter: blur(10px); /* Efek glassmorphism */
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #333;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            text-align: center;
+        }
+
+        nav ul li {
+            display: inline;
+            margin: 0 20px;
+        }
+
+        nav ul li a {
+            color: var(--primary-text-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+        
+        .container {
+            width: 80%;
+            margin: 0 auto;
+            max-width: 1200px;
+        }
+
+        /* ========================================
+        BAGIAN 3: STYLING SECTIONS UMUM
+        ========================================
+        */
+        section {
+            padding: 60px 0;
+        }
+
+        #hero {
+            text-align: center;
+            padding: 100px 0; /* Jarak atas dan bawah untuk section hero */
+            margin-bottom: 120px; /* Jarak tambahan yang lebih besar antara section */
+            position: relative; /* Diperlukan untuk overlay */
+            z-index: 1;
+            /* Ganti URL ini dengan gambar latar Anda sendiri */
+            background-image: url('foto profil portofolio.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Kunci dari efek paralaks */
+        }
+        
+
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5); /* Lapisan hitam transparan */
+            z-index: -1;
+        }
+
+        #hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+            color: white; /* Teks judul utama lebih terang */
+        }
+
+        .profile-picture {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%; /* Membuat gambar menjadi lingkaran */
+            object-fit: cover; /* Memastikan gambar mengisi bingkai tanpa distorsi */
+            margin-bottom: 30px; /* Jarak antara foto dan nama */
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            text-shadow: 0 0 10px var(--shadow-color);
+        }
+
+        /* ========================================
+        BAGIAN 4: STYLING PROYEK (GALLERY)
+        ========================================
+        */
+        #projects {
+            background-color: var(--bg-color);
+        }
+        
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Grid responsif */
+            gap: 25px;
+        }
+
+        .gallery-item {
+            background-color: var(--primary-card-color);
+            overflow: hidden;
+            border-radius: 8px;
+            aspect-ratio: 1 / 1;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 20px 5px var(--shadow-color);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ========================================
+        BAGIAN 5: STYLING FOOTER
+        ========================================
+        */
+
+        footer {
+            background-color: var(--primary-card-color);
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 60px;
+        }
+
+        /* ========================================
+        BAGIAN 6: STYLING SPESIFIK ELEMEN
+        ========================================
+        */
+        #about {
+            position: relative; /* Diperlukan untuk overlay */
+            z-index: 1;
+            /* Ganti URL ini dengan gambar latar Anda sendiri */
+            background-image: url('foto profil portofolio 2.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Kunci dari efek paralaks */
+            color: white; /* Memastikan teks tetap putih terang di atas gambar */
+        }
+
+        /* Menambahkan lapisan gelap agar teks mudah dibaca */
+        #about::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6); /* Lapisan hitam transparan */
+            z-index: -1; /* Posisikan di belakang konten, di depan background-image */
+        }
+
+        #about h3 {
+            margin-top: 40px; /* Menggantikan <br> untuk jarak */
+        }
+
+        #contact .container {
+            text-align: center; /* Memindahkan inline style ke CSS */
+        }
+        #contact a {
+            color: var(--accent-color); /* Memindahkan inline style ke CSS */
+            text-decoration: none;
+        }
+
+        /* ========================================
+        BAGIAN 7: ANIMASI SCROLL
+        ========================================
+        */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .reveal-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ========================================
+        BAGIAN 8: TAMPILAN RESPONSIVE (MOBILE)
+        ========================================
+        */
+        @media (max-width: 768px) {
+            /* --- Navigasi --- */
+            nav ul li {
+                display: block; /* Mengubah menu menjadi vertikal */
+                margin: 15px 0;
+            }
+
+            /* --- Tipografi --- */
+            #hero h1 {
+                font-size: 2.5rem; /* Mengecilkan font judul utama */
+            }
+
+            .section-title {
+                font-size: 2rem; /* Mengecilkan font judul section */
+            }
+
+            /* --- Layout & Spacing --- */
+            .container {
+                width: 90%; /* Memberi lebih banyak ruang di layar kecil */
+            }
+
+            .profile-picture {
+                width: 150px; /* Mengecilkan ukuran foto profil */
+                height: 150px;
+            }
+        }
+
+        /* ========================================
+        BAGIAN 9: TOMBOL KEMBALI KE ATAS
+        ========================================
+        */
+        #back-to-top-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background-color: var(--accent-color);
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            font-size: 24px;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s, visibility 0.4s, transform 0.4s;
+            transform: translateY(20px) translateX(-50%);
+        }
+
+        #back-to-top-btn.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) translateX(-50%);
+        }
+
+        #back-to-top-btn:hover {
+            background-color: #008cdd; /* Warna biru sedikit lebih gelap saat hover */
+            transform: translateX(-50%) scale(1.1);
+        }
+
+        /* ========================================
+        BAGIAN 10: PRE-LOADER
+        ========================================
+        */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-color);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.75s ease, visibility 0.75s ease;
+        }
+
+        #preloader.loaded {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid var(--primary-card-color); /* Cincin dasar spinner */
+            border-top-color: var(--accent-color); /* Bagian yang berputar */
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+    
+</head>
+<body>
+
+    <!-- Pre-loader -->
+    <div id="preloader">
+        <div class="spinner"></div>
+    </div>
+
+    <header>
+        <div class="container">
+            <nav>
+                <ul>
+                    <li><a href="#hero">Beranda</a></li>
+                    <li><a href="#about">Tentang Saya</a></li>
+                    <li><a href="#projects">Karya</a></li>
+                    <li><a href="#contact">Kontak</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div class="container">
+            <h1 class="reveal-on-scroll">CALVIN AZARYA PRAVITA YUWONO</h1>
+        </div>
+    </section>
+
+    <section id="about" class="reveal-on-scroll">
+        <div class="container">
+            <h2 class="section-title">Tentang Saya</h2>
+            <p>
+                Perkenalkan nama saya Calvin Azarya Pravita Yuwono, mahasiswa Universitas Negeri Surabaya angkatan 2025 jurusan Teknik Informatika. Saya memiliki ketertarikan besar pada dunia digital serta hobi travelling. Bagi saya, menjelajahi tempat baru bukan hanya sekadar perjalanan, tetapi juga pengalaman berharga yang bisa saya dokumentasikan dan bagikan melalui media digital.
+            </p>
+            <h3>Keahlian</h3>
+            <ul>
+                <li>Fotografi</li>
+                <li>Videografi</li>
+                <li>Artificial Intelligence (AI)</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="projects" class="reveal-on-scroll">
+        <div class="container">
+            <h2 class="section-title">Karya</h2>
+            <div class="project-grid">
+                
+                <div class="gallery-item"><img src="karya 1.jpg" alt="Foto Karya 1"></div>
+                <div class="gallery-item"><img src="karya 2.jpg" alt="Foto Karya 2"></div>
+                <div class="gallery-item"><img src="karya 3.jpg" alt="Foto Karya 3"></div>
+                <div class="gallery-item"><img src="karya 4.jpg" alt="Foto Karya 4"></div>
+                <div class="gallery-item"><img src="karya 5.jpg" alt="Foto Karya 5"></div>
+                <div class="gallery-item"><img src="karya 6.jpg" alt="Foto Karya 6"></div>
+                <div class="gallery-item"><img src="karya 7.jpg" alt="Foto Karya 7"></div>
+                <div class="gallery-item"><img src="karya 8.jpg" alt="Foto Karya 8"></div>
+                <div class="gallery-item"><img src="karya 9.jpg" alt="Foto Karya 9"></div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="reveal-on-scroll">
+        <div class="container">
+            <h2 class="section-title">Hubungi Saya</h2>
+            <p>Email: <a href="mailto:calvinyuwono88@gmail.com">calvinyuwono88@gmail.com</a></p>
+            </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 CALVIN AZARYA PRAVITA YUWONO.</p>
+        </div>
+    </footer>
+
+    <!-- Tombol Kembali ke Atas -->
+    <a href="#hero" id="back-to-top-btn" title="Kembali ke atas">&#8679;</a>
+    
+    <script>
+        // Mencegah scroll saat halaman sedang loading
+        document.body.classList.add('loading');
+
+        // Efek scroll halus untuk tautan navigasi
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Animasi fade-in saat scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    // Opsional: berhenti mengamati setelah animasi berjalan sekali
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1 // Memicu animasi saat 10% elemen terlihat
+        });
+
+        // Pilih semua elemen yang ingin dianimasikan
+        const elementsToReveal = document.querySelectorAll('.reveal-on-scroll');
+        // Mulai amati setiap elemen
+        elementsToReveal.forEach(el => observer.observe(el));
+
+        // Logika untuk tombol "Kembali ke Atas"
+        const backToTopButton = document.getElementById("back-to-top-btn");
+
+        window.onscroll = function() {
+            // Tampilkan tombol jika pengguna scroll lebih dari 300px ke bawah
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                backToTopButton.classList.add("show");
+            } else {
+                backToTopButton.classList.remove("show");
+            }
+        };
+
+        // Logika untuk Pre-loader
+        window.addEventListener('load', function() {
+            const preloader = document.getElementById('preloader');
+            preloader.classList.add('loaded');
+
+            preloader.addEventListener('transitionend', function() {
+                document.body.classList.remove('loading');
+            });
+        });
+    </script>
+</body>
+</html>
